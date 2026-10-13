@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./assets/goth-banner.svg" width="100%" alt="faça a sua própria versão. vibe coding com chatgpt e gemini." />
+  <img src="./assets/goth-banner.svg" width="100%" alt="faça a sua própria versão. vibe coding com codex e antigravitty." />
 </p>
 
 ### † manifesto
 
-sou vibe coder. uso chatgpt e gemini para transformar necessidades do meu dia a dia em ferramentas pessoais, automatizar tarefas e melhorar minha produtividade.
+sou vibe coder. uso codex e antigravitty para transformar necessidades do meu dia a dia em ferramentas pessoais, automatizar tarefas e melhorar minha produtividade.
 
 acredito que as pessoas devem ter a liberdade de construir o que imaginam, mesmo sem uma formação tradicional em programação. a ia amplia essa possibilidade: ajuda mais gente a experimentar ideias e criar soluções próprias.
 
