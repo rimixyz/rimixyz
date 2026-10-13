@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="312" viewBox="0 0 660 312" role="img" aria-labelledby="stats-title stats-desc">
 <title id="stats-title">atividade no github</title>
-<desc id="stats-desc">repositórios próprios: 23; repositórios contribuídos: 1; commits: 324; saldo de linhas: 296.631. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
+<desc id="stats-desc">repositórios próprios: 23; repositórios contribuídos: 1; commits: 325; saldo de linhas: 296.631. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
 <defs><linearGradient id="stats-bg" x2="1" y2="1"><stop stop-color="#160f16"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient></defs>
 <rect x="0.5" y="0.5" width="659" height="311" rx="6" fill="url(#stats-bg)" stroke="#49313e"/>
 <path d="M15 36V15H36M624 15H645V36M15 276V297H36M624 297H645V276" stroke="#795062" stroke-width="0.8" fill="none"/>
@@ -15,12 +15,12 @@
 <text x="625" y="135" text-anchor="end" fill="#eddee6" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="21">1</text>
 <text x="33" y="172" fill="#bea5b2" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="18">commits</text>
 <path d="M326 167H491" stroke="#654252" stroke-width="1" stroke-dasharray="1 6"/>
-<text x="625" y="172" text-anchor="end" fill="#eddee6" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="21">324</text>
+<text x="625" y="172" text-anchor="end" fill="#eddee6" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="21">325</text>
 <text x="33" y="209" fill="#bea5b2" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="18">saldo de linhas</text>
 <path d="M326 204H491" stroke="#654252" stroke-width="1" stroke-dasharray="1 6"/>
 <text x="625" y="209" text-anchor="end" fill="#eddee6" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="21">296.631</text>
 <path d="M33 230H627" stroke="#49313e" stroke-width="0.8"/>
-<text x="33" y="258" fill="#9ab5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">+ 369.670 adicionadas</text>
-<text x="625" y="258" text-anchor="end" fill="#bc8199" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">− 73.039 removidas</text>
+<text x="33" y="258" fill="#9ab5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">+ 369.673 adicionadas</text>
+<text x="625" y="258" text-anchor="end" fill="#bc8199" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">− 73.042 removidas</text>
 <text x="330" y="289" text-anchor="middle" fill="#987f8c" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12">públicos + privados · atualizado em 13/10/2026</text>
 </svg>
