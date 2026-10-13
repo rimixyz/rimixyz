@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect profile statistics and generate a self-contained gothic SVG.
+"""Collect profile statistics and generate a minimal dark SVG.
 
 Only Python's standard library is required. No repository contents, names,
 credentials, or commit messages are written to the public assets.
@@ -19,7 +19,6 @@ import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -324,39 +323,26 @@ def render_svg(stats: dict | None, demo: bool = False) -> str:
         ("commits", stats.get("commits")),
         ("saldo de linhas", stats.get("net_lines")),
     ]
-    if demo:
-        footer = "prévia ilustrativa · dados de exemplo"
-    elif stats.get("updated_at"):
-        updated = datetime.fromisoformat(stats["updated_at"].replace("Z", "+00:00"))
-        updated = updated.astimezone(ZoneInfo("America/Sao_Paulo"))
-        scope = "públicos + privados" if stats.get("includes_private") else "públicos"
-        footer = f"{scope} · atualizado em {updated:%d/%m/%Y}"
-    else:
-        footer = "aguardando a primeira atualização no github"
     title = "atividade no github"
     desc = "; ".join(f"{label}: {number(value)}" for label, value in rows)
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="660" height="312" viewBox="0 0 660 312" role="img" aria-labelledby="stats-title stats-desc">
+    desc += f"; linhas adicionadas: {number(stats.get('lines_added'))}; linhas removidas: {number(stats.get('lines_removed'))}"
+    height = 230 if demo else 208
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{height}" viewBox="0 0 520 {height}" role="img" aria-labelledby="stats-title stats-desc">
 <title id="stats-title">{title}</title>
 <desc id="stats-desc">{html.escape(desc)}. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
-<defs><linearGradient id="stats-bg" x2="1" y2="1"><stop stop-color="#160f16"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="659" height="311" rx="6" fill="url(#stats-bg)" stroke="#49313e"/>
-<path d="M15 36V15H36M624 15H645V36M15 276V297H36M624 297H645V276" stroke="#795062" stroke-width="0.8" fill="none"/>
-<path d="M33 30L39 37L33 44L27 37Z" fill="none" stroke="#9c657b"/>
-<text x="52" y="43" fill="#ddcbd4" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="17">{title}</text>
-<path d="M33 62H627" stroke="#49313e" stroke-width="0.8"/>
+<rect width="520" height="{height}" fill="#0d1117"/>
+<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+<text x="12" y="24" fill="#c9d1d9" font-size="14" font-weight="600">{title}</text>
 '''
     for i, (label, value) in enumerate(rows):
-        y = 98 + i * 37
-        svg += f'<text x="33" y="{y}" fill="#bea5b2" font-family="Consolas, \'DejaVu Sans Mono\', monospace" font-size="18">{label}</text>\n'
-        svg += f'<path d="M326 {y-5}H491" stroke="#654252" stroke-width="1" stroke-dasharray="1 6"/>\n'
-        svg += f'<text x="625" y="{y}" text-anchor="end" fill="#eddee6" font-family="Consolas, \'DejaVu Sans Mono\', monospace" font-size="21">{number(value)}</text>\n'
+        y = 61 + i * 34
+        svg += f'<text x="12" y="{y}" fill="#8b949e" font-size="16">{label}</text>\n'
+        svg += f'<text x="508" y="{y}" text-anchor="end" fill="#e6edf3" font-size="16">{number(value)}</text>\n'
     added, removed = number(stats.get("lines_added")), number(stats.get("lines_removed"))
-    svg += f'''<path d="M33 230H627" stroke="#49313e" stroke-width="0.8"/>
-<text x="33" y="258" fill="#9ab5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">+ {added} adicionadas</text>
-<text x="625" y="258" text-anchor="end" fill="#bc8199" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">− {removed} removidas</text>
-<text x="330" y="289" text-anchor="middle" fill="#987f8c" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="12">{html.escape(footer)}</text>
-</svg>
-'''
+    svg += f'<text x="508" y="193" text-anchor="end" fill="#8b949e" font-size="12">+{added} / −{removed}</text>\n'
+    if demo:
+        svg += '<text x="12" y="220" fill="#8b949e" font-size="11">prévia ilustrativa · dados de exemplo</text>\n'
+    svg += '</g>\n</svg>\n'
     return svg
 
 

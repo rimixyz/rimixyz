@@ -9,7 +9,6 @@ extraia o zip e envie seu conteúdo para o repositório público que tem o mesmo
 ```text
 README.md
 assets/
-  goth-banner.svg
   github-stats.svg
 scripts/
   update_stats.py

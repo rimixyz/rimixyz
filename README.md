@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="./assets/goth-banner.svg" width="100%" alt="faça a sua própria versão. vibe coding com codex e antigravity." />
-</p>
-
-### † manifesto
+### manifesto
 
 sou vibe coder. uso codex e antigravity para transformar necessidades do meu dia a dia em ferramentas pessoais, automatizar tarefas e melhorar minha produtividade.
 
@@ -15,5 +11,5 @@ sou contra preços excessivos, sobretudo quando tornam inacessíveis ferramentas
 quero incentivar essa curiosidade: olhar para uma ferramenta e pensar “posso criar a minha”. este espaço nasce dessa vontade de construir o que me faz falta e compartilhar o código quando ele puder ajudar outras pessoas.
 
 <p align="center">
-  <img src="./assets/github-stats.svg" width="660" alt="atividade no github: repositórios próprios, repositórios contribuídos, commits e saldo de linhas." />
+  <img src="./assets/github-stats.svg" width="520" alt="atividade no github: repositórios próprios, repositórios contribuídos, commits e saldo de linhas." />
 </p>
