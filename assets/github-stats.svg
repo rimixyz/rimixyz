@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="208" viewBox="0 0 520 208" role="img" aria-labelledby="stats-title stats-desc">
 <title id="stats-title">atividade no github</title>
-<desc id="stats-desc">repositórios próprios: 27; repositórios contribuídos: 1; commits: 391; saldo de linhas: 344.467; linhas adicionadas: 436.122; linhas removidas: 91.655. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
+<desc id="stats-desc">repositórios próprios: 27; repositórios contribuídos: 1; commits: 396; saldo de linhas: 345.142; linhas adicionadas: 436.925; linhas removidas: 91.783. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
 <rect width="520" height="208" fill="#0d1117"/>
 <g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
 <text x="12" y="24" fill="#c9d1d9" font-size="14" font-weight="600">atividade no github</text>
@@ -9,9 +9,9 @@
 <text x="12" y="95" fill="#8b949e" font-size="16">repositórios contribuídos</text>
 <text x="508" y="95" text-anchor="end" fill="#e6edf3" font-size="16">1</text>
 <text x="12" y="129" fill="#8b949e" font-size="16">commits</text>
-<text x="508" y="129" text-anchor="end" fill="#e6edf3" font-size="16">391</text>
+<text x="508" y="129" text-anchor="end" fill="#e6edf3" font-size="16">396</text>
 <text x="12" y="163" fill="#8b949e" font-size="16">saldo de linhas</text>
-<text x="508" y="163" text-anchor="end" fill="#e6edf3" font-size="16">344.467</text>
-<text x="508" y="193" text-anchor="end" fill="#8b949e" font-size="12">+436.122 / −91.655</text>
+<text x="508" y="163" text-anchor="end" fill="#e6edf3" font-size="16">345.142</text>
+<text x="508" y="193" text-anchor="end" fill="#8b949e" font-size="12">+436.925 / −91.783</text>
 </g>
 </svg>
