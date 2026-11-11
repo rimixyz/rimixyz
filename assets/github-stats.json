@@ -1,11 +1,11 @@
 {
-  "owned_repositories": 28,
+  "owned_repositories": 31,
   "contributed_repositories": 1,
-  "commits": 451,
-  "lines_added": 485191,
-  "lines_removed": 107210,
-  "net_lines": 377981,
+  "commits": 462,
+  "lines_added": 522288,
+  "lines_removed": 107607,
+  "net_lines": 414681,
   "includes_private": true,
-  "updated_at": "2026-11-10T14:51:28Z",
+  "updated_at": "2026-11-11T14:20:58Z",
   "method": "authored commits reachable from default branches; unique commit hashes; external repositories with authored commits or pull requests"
 }
