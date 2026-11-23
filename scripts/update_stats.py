@@ -315,8 +315,10 @@ def number(value):
     return "—" if value is None else f"{value:,}".replace(",", ".")
 
 
-def render_svg(stats: dict | None, demo: bool = False) -> str:
+def render_svg(stats: dict | None, demo: bool = False, login: str | None = None) -> str:
     stats = stats or {}
+    user = html.escape((login or stats.get("login") or "rimixyz").lower())
+    include_private = bool(stats.get("includes_private", False))
     rows = [
         ("repositórios próprios", stats.get("owned_repositories")),
         ("repositórios contribuídos", stats.get("contributed_repositories")),
@@ -326,22 +328,65 @@ def render_svg(stats: dict | None, demo: bool = False) -> str:
     title = "atividade no github"
     desc = "; ".join(f"{label}: {number(value)}" for label, value in rows)
     desc += f"; linhas adicionadas: {number(stats.get('lines_added'))}; linhas removidas: {number(stats.get('lines_removed'))}"
-    height = 230 if demo else 208
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="520" height="{height}" viewBox="0 0 520 {height}" role="img" aria-labelledby="stats-title stats-desc">
+    height = 298 if demo else 274
+    cmd_flag = '<tspan fill="#79c0ff"> --all</tspan>' if include_private else ""
+    prompt = (
+        f'<tspan fill="#3fb950" font-weight="600">{user}</tspan>'
+        '<tspan fill="#6e7681">@</tspan>'
+        '<tspan fill="#58a6ff" font-weight="600">br</tspan>'
+        '<tspan fill="#6e7681">:</tspan>'
+        '<tspan fill="#bc8cff">~</tspan>'
+        '<tspan fill="#6e7681">$ </tspan>'
+    )
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="560" height="{height}" viewBox="0 0 560 {height}" role="img" aria-labelledby="stats-title stats-desc">
 <title id="stats-title">{title}</title>
 <desc id="stats-desc">{html.escape(desc)}. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
-<rect width="520" height="{height}" fill="#0d1117"/>
-<g font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
-<text x="12" y="24" fill="#c9d1d9" font-size="14" font-weight="600">{title}</text>
+<defs>
+  <clipPath id="window-clip">
+    <rect x="0.5" y="0.5" width="559" height="{height - 1}" rx="12"/>
+  </clipPath>
+  <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#3fb950"/>
+    <stop offset="50%" stop-color="#58a6ff"/>
+    <stop offset="100%" stop-color="#bc8cff"/>
+  </linearGradient>
+</defs>
+<style>
+  .mono {{ font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
+  .cursor {{ animation: blink 1.1s step-end infinite; }}
+  @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+</style>
+<rect x="0.5" y="0.5" width="559" height="{height - 1}" rx="12" fill="#0d1117"/>
+<g clip-path="url(#window-clip)">
+  <rect x="0" y="0" width="560" height="36" fill="#161b22"/>
+  <line x1="0" y1="36" x2="560" y2="36" stroke="#21262d" stroke-width="1"/>
+</g>
+<rect x="0.5" y="0.5" width="559" height="{height - 1}" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+<circle cx="20" cy="18" r="5.5" fill="#ff5f56"/>
+<circle cx="38" cy="18" r="5.5" fill="#ffbd2e"/>
+<circle cx="56" cy="18" r="5.5" fill="#27c93f"/>
+<g class="mono">
+  <text x="280" y="22" text-anchor="middle" fill="#8b949e" font-size="12">{user} — zsh</text>
+  <text x="24" y="68" font-size="14">{prompt}<tspan fill="#e6edf3">gh stats</tspan>{cmd_flag}</text>
+  <rect x="26" y="91" width="2.5" height="126" rx="1.25" fill="url(#accent)"/>
 '''
     for i, (label, value) in enumerate(rows):
-        y = 61 + i * 34
-        svg += f'<text x="12" y="{y}" fill="#8b949e" font-size="16">{label}</text>\n'
-        svg += f'<text x="508" y="{y}" text-anchor="end" fill="#e6edf3" font-size="16">{number(value)}</text>\n'
+        y = 104 + i * 30
+        svg += f'  <text x="42" y="{y}" fill="#8b949e" font-size="14">{label}</text>\n'
+        svg += f'  <text x="536" y="{y}" text-anchor="end" fill="#f0f6fc" font-size="14" font-weight="600">{number(value)}</text>\n'
+        if i < len(rows) - 1:
+            svg += f'  <line x1="42" y1="{y + 11}" x2="536" y2="{y + 11}" stroke="#21262d" stroke-width="1" stroke-dasharray="2 4"/>\n'
     added, removed = number(stats.get("lines_added")), number(stats.get("lines_removed"))
-    svg += f'<text x="508" y="193" text-anchor="end" fill="#8b949e" font-size="12">+{added} / −{removed}</text>\n'
+    svg += (
+        f'  <text x="536" y="214" text-anchor="end" font-size="12">'
+        f'<tspan fill="#3fb950">+{added}</tspan>'
+        f'<tspan fill="#484f58"> / </tspan>'
+        f'<tspan fill="#f85149">−{removed}</tspan>'
+        f'</text>\n'
+    )
+    svg += f'  <text x="24" y="250" font-size="14">{prompt}<tspan class="cursor" fill="#58a6ff">▋</tspan></text>\n'
     if demo:
-        svg += '<text x="12" y="220" fill="#8b949e" font-size="11">prévia ilustrativa · dados de exemplo</text>\n'
+        svg += '  <text x="24" y="282" fill="#6e7681" font-size="11">prévia ilustrativa · dados de exemplo</text>\n'
     svg += '</g>\n</svg>\n'
     return svg
 
@@ -357,16 +402,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--placeholder", action="store_true")
     parser.add_argument("--demo", action="store_true")
+    parser.add_argument("--from-json", type=Path, help="renderizar o svg a partir de um json de estatísticas existente")
+    parser.add_argument("--login", type=str, help="usuário exibido no prompt do terminal")
     parser.add_argument("--output", type=Path, default=ROOT / "assets/github-stats.svg")
     args = parser.parse_args()
+    default_login = args.login or os.environ.get("PROFILE_USERNAME") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "rimixyz"
     if args.placeholder:
-        atomic_write(args.output, render_svg(None))
+        atomic_write(args.output, render_svg(None, login=default_login))
         return
     if args.demo:
         sample = {"owned_repositories": 12, "contributed_repositories": 4,
                   "commits": 327, "lines_added": 42180, "lines_removed": 13340,
-                  "net_lines": 28840}
-        atomic_write(args.output, render_svg(sample, demo=True))
+                  "net_lines": 28840, "includes_private": True}
+        atomic_write(args.output, render_svg(sample, demo=True, login=default_login))
+        return
+    if args.from_json:
+        stats = json.loads(args.from_json.read_text(encoding="utf-8"))
+        atomic_write(args.output, render_svg(stats, login=default_login))
         return
     login = os.environ.get("PROFILE_USERNAME") or os.environ.get("GITHUB_REPOSITORY_OWNER", "")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", login):
@@ -389,7 +441,7 @@ def main():
     stats = collect_stats(GitHub(token), login, include_private, cache, force=force)
     atomic_write(cache_path, json.dumps(cache, separators=(",", ":")))
     # Only aggregated counts are published, including counts from private repos.
-    atomic_write(args.output, render_svg(stats))
+    atomic_write(args.output, render_svg(stats, login=login))
     atomic_write(args.output.with_suffix(".json"), json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
     print("painel atualizado com os totais agregados.")
 
