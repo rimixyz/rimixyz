@@ -442,7 +442,6 @@ def main():
     atomic_write(cache_path, json.dumps(cache, separators=(",", ":")))
     # Only aggregated counts are published, including counts from private repos.
     atomic_write(args.output, render_svg(stats, login=login))
-    atomic_write(args.output.with_suffix(".json"), json.dumps(stats, ensure_ascii=False, indent=2) + "\n")
     print("painel atualizado com os totais agregados.")
 
 
