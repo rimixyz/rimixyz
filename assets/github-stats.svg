@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="274" viewBox="0 0 560 274" role="img" aria-labelledby="stats-title stats-desc">
 <title id="stats-title">atividade no github</title>
-<desc id="stats-desc">repositórios próprios: 34; repositórios contribuídos: 2; commits: 607; saldo de linhas: 562.048; linhas adicionadas: 708.166; linhas removidas: 146.118. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
+<desc id="stats-desc">repositórios próprios: 34; repositórios contribuídos: 2; commits: 617; saldo de linhas: 566.330; linhas adicionadas: 713.341; linhas removidas: 147.011. linhas são o saldo de adições e remoções nos commits, não o tamanho atual do código.</desc>
 <defs>
   <clipPath id="window-clip">
     <rect x="0.5" y="0.5" width="559" height="273" rx="12"/>
@@ -36,11 +36,11 @@
   <text x="536" y="134" text-anchor="end" fill="#f0f6fc" font-size="14" font-weight="600">2</text>
   <line x1="42" y1="145" x2="536" y2="145" stroke="#21262d" stroke-width="1" stroke-dasharray="2 4"/>
   <text x="42" y="164" fill="#8b949e" font-size="14">commits</text>
-  <text x="536" y="164" text-anchor="end" fill="#f0f6fc" font-size="14" font-weight="600">607</text>
+  <text x="536" y="164" text-anchor="end" fill="#f0f6fc" font-size="14" font-weight="600">617</text>
   <line x1="42" y1="175" x2="536" y2="175" stroke="#21262d" stroke-width="1" stroke-dasharray="2 4"/>
   <text x="42" y="194" fill="#8b949e" font-size="14">saldo de linhas</text>
-  <text x="536" y="194" text-anchor="end" fill="#f0f6fc" font-size="14" font-weight="600">562.048</text>
-  <text x="536" y="214" text-anchor="end" font-size="12"><tspan fill="#3fb950">+708.166</tspan><tspan fill="#484f58"> / </tspan><tspan fill="#f85149">−146.118</tspan></text>
+  <text x="536" y="194" text-anchor="end" fill="#f0f6fc" font-size="14" font-weight="600">566.330</text>
+  <text x="536" y="214" text-anchor="end" font-size="12"><tspan fill="#3fb950">+713.341</tspan><tspan fill="#484f58"> / </tspan><tspan fill="#f85149">−147.011</tspan></text>
   <text x="24" y="250" font-size="14"><tspan fill="#3fb950" font-weight="600">rimixyz</tspan><tspan fill="#6e7681">@</tspan><tspan fill="#58a6ff" font-weight="600">br</tspan><tspan fill="#6e7681">:</tspan><tspan fill="#bc8cff">~</tspan><tspan fill="#6e7681">$ </tspan><tspan class="cursor" fill="#58a6ff">▋</tspan></text>
 </g>
 </svg>
