@@ -7,3 +7,4 @@ sou brasileiro e faço coisas pra facilitar meu dia a dia. 99% dos meus projetos
 </p>
 
 <!-- achievement -->
+<!-- pair -->
